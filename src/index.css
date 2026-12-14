@@ -1,16 +1,246 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: #FAF9F6;
     color: #1C1917;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dark body,
+  html.dark {
+    background-color: #121110;
+    color: #F5F5F4;
+    color-scheme: dark;
   }
 
   .font-mono-num {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-variant-numeric: tabular-nums;
   }
+
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .dark select,
+  .dark textarea {
+    background-color: #161413;
+    color: #F5F5F4;
+    border-color: #38332E;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #78716C;
+  }
+}
+
+/* Warm-charcoal dark mode surface harmonization */
+.dark .bg-white {
+  background-color: #1B1917 !important;
+}
+.dark .bg-white\/95 {
+  background-color: rgba(27, 25, 23, 0.96) !important;
+}
+.dark .bg-white\/70 {
+  background-color: rgba(27, 25, 23, 0.8) !important;
+}
+.dark .bg-\[\#FAF9F6\] {
+  background-color: #121110 !important;
+}
+.dark .bg-\[\#FAF9F6\]\/95 {
+  background-color: rgba(18, 17, 16, 0.94) !important;
+}
+.dark .bg-stone-50,
+.dark .bg-stone-50\/70 {
+  background-color: #221F1D !important;
+}
+.dark .bg-stone-100 {
+  background-color: #292522 !important;
+}
+.dark .bg-stone-200 {
+  background-color: #34302C !important;
+}
+.dark .hover\:bg-stone-50:hover,
+.dark .hover\:bg-stone-100:hover {
+  background-color: #2E2A26 !important;
+}
+.dark .hover\:bg-stone-200:hover {
+  background-color: #3C3732 !important;
+}
+.dark .bg-stone-900 {
+  background-color: #2C2825 !important;
+  border-color: #44403C;
+}
+.dark .hover\:bg-stone-800:hover {
+  background-color: #38332E !important;
+}
+
+/* Borders */
+.dark .border-stone-100,
+.dark .divide-stone-100 > :not(:last-child) {
+  border-color: #262320 !important;
+}
+.dark .border-stone-200,
+.dark .border-stone-200\/90,
+.dark .border-\[\#E5E2DC\] {
+  border-color: #302C28 !important;
+}
+.dark .border-stone-300 {
+  border-color: #443E38 !important;
+}
+
+/* Neutral text hierarchy (keeps text-white & colored buttons intact) */
+.dark .text-stone-900 {
+  color: #F5F5F4 !important;
+}
+.dark .text-stone-800 {
+  color: #E7E5E4 !important;
+}
+.dark .text-stone-700 {
+  color: #D6D3D1 !important;
+}
+.dark .text-stone-600 {
+  color: #A8A29E !important;
+}
+.dark .text-stone-500 {
+  color: #A8A29E !important;
+}
+.dark .text-stone-400 {
+  color: #78716C !important;
+}
+
+/* Tinted status & category surfaces in dark mode */
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/90,
+.dark .bg-emerald-50\/70 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+}
+.dark .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+.dark .text-emerald-950,
+.dark .text-emerald-900,
+.dark .text-emerald-800,
+.dark .text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+
+.dark .bg-amber-50,
+.dark .bg-amber-50\/70,
+.dark .bg-amber-50\/40,
+.dark .bg-amber-50\/20 {
+  background-color: rgba(245, 158, 11, 0.13) !important;
+}
+.dark .bg-amber-100,
+.dark .bg-amber-100\/80 {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+}
+.dark .border-amber-200,
+.dark .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.38) !important;
+}
+.dark .text-amber-950,
+.dark .text-amber-900,
+.dark .text-amber-800,
+.dark .text-amber-700 {
+  color: #FCD34D !important;
+}
+
+.dark .bg-rose-50,
+.dark .bg-rose-50\/80,
+.dark .bg-rose-50\/70,
+.dark .bg-rose-50\/40,
+.dark .bg-rose-50\/20 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+.dark .bg-rose-100\/70 {
+  background-color: rgba(244, 63, 94, 0.22) !important;
+}
+.dark .border-rose-200,
+.dark .border-rose-300 {
+  border-color: rgba(244, 63, 94, 0.38) !important;
+}
+.dark .text-rose-950,
+.dark .text-rose-900,
+.dark .text-rose-800,
+.dark .text-rose-700 {
+  color: #FDA4AF !important;
+}
+
+.dark .bg-teal-50,
+.dark .bg-teal-50\/80,
+.dark .bg-teal-50\/50,
+.dark .bg-teal-50\/40 {
+  background-color: rgba(20, 184, 166, 0.14) !important;
+}
+.dark .border-teal-100,
+.dark .border-teal-200,
+.dark .border-teal-300 {
+  border-color: rgba(20, 184, 166, 0.35) !important;
+}
+.dark .text-teal-950,
+.dark .text-teal-900,
+.dark .text-teal-800,
+.dark .text-teal-700 {
+  color: #5EEAD4 !important;
+}
+
+.dark .bg-indigo-50,
+.dark .bg-indigo-50\/60 {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+}
+.dark .border-indigo-200,
+.dark .border-indigo-300 {
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+.dark .text-indigo-950,
+.dark .text-indigo-900,
+.dark .text-indigo-800,
+.dark .text-indigo-700,
+.dark .text-indigo-600 {
+  color: #A5B4FC !important;
+}
+
+.dark .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.15) !important;
+}
+.dark .border-sky-200 {
+  border-color: rgba(14, 165, 233, 0.35) !important;
+}
+.dark .text-sky-950,
+.dark .text-sky-900,
+.dark .text-sky-700 {
+  color: #7DD3FC !important;
+}
+
+.dark .bg-orange-50 {
+  background-color: rgba(249, 115, 22, 0.15) !important;
+}
+.dark .border-orange-200 {
+  border-color: rgba(249, 115, 22, 0.35) !important;
+}
+.dark .text-orange-700 {
+  color: #FDBA74 !important;
+}
+
+.dark .bg-slate-100 {
+  background-color: #2A2E35 !important;
+}
+.dark .text-slate-700 {
+  color: #CBD5E1 !important;
+}
+
+/* Hover rows in tables */
+.dark .hover\:bg-amber-50\/40:hover {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+}
+.dark .hover\:bg-stone-50\/70:hover,
+.dark .hover\:bg-stone-50\/60:hover {
+  background-color: #24211F !important;
 }
 
 /* Custom subtle scrollbars for ledger comfort */
@@ -27,4 +257,10 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #B8B3A8;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #443E38;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #5C544C;
 }

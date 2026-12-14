@@ -22,6 +22,8 @@ export const TRANSLATIONS: Record<
       fetchLiveFx: string;
       soundOn: string;
       soundOff: string;
+      darkMode: string;
+      lightMode: string;
       demo90s: string;
       pptDeck: string;
       resetPack: string;
@@ -101,6 +103,8 @@ export const TRANSLATIONS: Record<
       fetchLiveFx: 'Sync Live FX',
       soundOn: 'Sound On',
       soundOff: 'Muted',
+      darkMode: 'Dark',
+      lightMode: 'Light',
       demo90s: '90s Demo Guide',
       pptDeck: 'Present PPT',
       resetPack: 'Reset Sample Pack',
@@ -180,6 +184,8 @@ export const TRANSLATIONS: Record<
       fetchLiveFx: '更新線上匯率',
       soundOn: '音效開啟',
       soundOff: '已靜音',
+      darkMode: '深色',
+      lightMode: '淺色',
       demo90s: '90秒演示引導',
       pptDeck: '播放互動 PPT',
       resetPack: '重設範例資料',

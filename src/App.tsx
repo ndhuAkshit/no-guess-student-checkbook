@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookCheck,
   Compass,
@@ -55,6 +55,27 @@ export function App() {
 
   // Sound (OFF by default per Section 5 & 17)
   const [soundEnabled, setSoundEnabled] = useState(false);
+
+  // Dark Mode (persisted in localStorage, respects OS preference on first visit)
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('no-guess-theme');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    try {
+      localStorage.setItem('no-guess-theme', darkMode ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
+    }
+  }, [darkMode]);
 
   // Data state
   const [rows, setRows] = useState<CheckbookRow[]>(() => createSyntheticDataPack());
@@ -302,6 +323,8 @@ export function App() {
           setSoundEnabled(next);
           if (next) playVerifiedChime(true);
         }}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode((d) => !d)}
         onOpenDemo={() => setShowDemo(true)}
         onOpenPpt={() => setShowPptModal(true)}
         onResetPack={handleResetPack}

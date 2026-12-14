@@ -1,11 +1,13 @@
 import React from 'react';
 import {
   Globe,
+  Moon,
   Play,
   Presentation,
   RefreshCw,
   RotateCcw,
   ShieldCheck,
+  Sun,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -29,6 +31,8 @@ interface TopBarProps {
   onUseSyntheticFx: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
+  darkMode: boolean;
+  onToggleDarkMode: () => void;
   onOpenDemo: () => void;
   onOpenPpt: () => void;
   onResetPack: () => void;
@@ -50,6 +54,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   onUseSyntheticFx,
   soundEnabled,
   onToggleSound,
+  darkMode,
+  onToggleDarkMode,
   onOpenDemo,
   onOpenPpt,
   onResetPack,
@@ -155,6 +161,24 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             <Globe className="w-3.5 h-3.5 text-teal-600" />
             <span>{lang === 'en' ? 'EN / 繁中' : '繁中 / EN'}</span>
+          </button>
+
+          {/* Dark / Light Mode Toggle */}
+          <button
+            onClick={onToggleDarkMode}
+            className={`inline-flex items-center gap-1.5 border rounded-xl px-3 py-1.5 text-xs font-semibold shadow-2xs cursor-pointer transition ${
+              darkMode
+                ? 'bg-stone-800 text-amber-300 border-stone-700 hover:bg-stone-700'
+                : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
+            }`}
+            title="Toggle Dark / Light theme"
+          >
+            {darkMode ? (
+              <Sun className="w-3.5 h-3.5 text-amber-300" />
+            ) : (
+              <Moon className="w-3.5 h-3.5 text-indigo-600" />
+            )}
+            <span>{darkMode ? t.topBar.lightMode : t.topBar.darkMode}</span>
           </button>
 
           {/* Sound Toggle (Off by default!) */}
